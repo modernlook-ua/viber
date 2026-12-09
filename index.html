@@ -1,14 +1,176 @@
 <!DOCTYPE html>
-<html>
+<html lang="uk">
 <head>
-  <meta charset="utf-8">
-  <title>Перехід у Viber...</title>
-  <meta http-equiv="refresh" content="0; url=viber://chat?number=%2B380968376468">
-  <script>
-    window.location.href = "viber://chat?number=%2B380968376468";
-  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Перехід до Viber — MODERN.LOOK</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #725A53;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      background-color: #FBF3F1;
+      width: 100%;
+      max-width: 400px;
+      border-radius: 26px;
+      padding: 36px 24px 32px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.22);
+      text-align: center;
+    }
+
+    h1 {
+      color: #725A53;
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 22px;
+    }
+
+    .alert-box {
+      background-color: #FFF7DB;
+      border: 1.5px solid #F3D37A;
+      border-radius: 16px;
+      padding: 18px 18px;
+      text-align: left;
+      margin-bottom: 22px;
+      color: #6B5314;
+    }
+
+    .alert-title {
+      font-weight: 700;
+      font-size: 15px;
+      text-align: center;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .alert-box ol {
+      padding-left: 20px;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .or-text {
+      color: #725A53;
+      opacity: 0.75;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+
+    .phone-box {
+      background-color: #FFFFFF;
+      border: 1px solid rgba(114, 90, 83, 0.14);
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 21px;
+      font-weight: 700;
+      color: #725A53;
+      letter-spacing: 0.5px;
+      margin-bottom: 22px;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-copy {
+      background-color: #725A53;
+      color: #FBF3F1;
+      border: none;
+      border-radius: 50px;
+      padding: 14px 24px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn-copy:active {
+      transform: scale(0.96);
+    }
+
+    .btn-viber {
+      color: #725A53;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 14px 10px;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-viber:hover {
+      opacity: 0.75;
+    }
+  </style>
 </head>
 <body>
-  <p>Якщо чат не відкрився автоматично, <a href="viber://chat?number=%2B380968376468">натисніть сюди</a>.</p>
+  <div class="card">
+    <h1>Відкриваємо Viber...</h1>
+
+    <div class="alert-box">
+      <div class="alert-title">⚠️ Якщо ви зайшли з TikTok і автоматична переадресація не спрацювала:</div>
+      <ol>
+        <li>Натисніть три крапки (•••) вгорі праворуч</li>
+        <li>Виберіть "Відкрити в браузері"</li>
+        <li>Чат у Вайбері відкриється автоматично</li>
+      </ol>
+    </div>
+
+    <div class="or-text">або</div>
+
+    <div class="phone-box" id="phoneNumber">+380968376468</div>
+
+    <div class="actions">
+      <button class="btn-copy" id="copyBtn" onclick="copyPhone()">Скопіювати номер</button>
+      <a class="btn-viber" href="viber://chat?number=%2B380968376468">Написати в Viber</a>
+    </div>
+  </div>
+
+  <script>
+    window.onload = function() {
+      setTimeout(function() {
+        window.location.href = "viber://chat?number=%2B380968376468";
+      }, 350);
+    };
+
+    function copyPhone() {
+      const phone = "+380968376468";
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(phone).then(showCopied);
+      } else {
+        const tempInput = document.createElement("input");
+        tempInput.value = phone;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        showCopied();
+      }
+    }
+
+    function showCopied() {
+      const btn = document.getElementById("copyBtn");
+      btn.innerText = "Скопійовано ✓";
+      setTimeout(function() {
+        btn.innerText = "Скопіювати номер";
+      }, 2000);
+    }
+  </script>
 </body>
 </html>
